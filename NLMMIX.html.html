@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NLM STUDIO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif;}
+
+body{
+background:#0b0b0b;
+color:white;
+}
+
+/* HEADER */
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+background:#050505;
+border-bottom:1px solid #220000;
+}
+
+h1{
+color:#dc2626;
+font-size:18px;
+}
+
+.headerBtns{
+display:flex;
+gap:8px;
+}
+
+.headerBtns button{
+background:#dc2626;
+border:none;
+color:white;
+padding:8px 10px;
+border-radius:6px;
+font-size:12px;
+cursor:pointer;
+}
+
+/* HERO */
+.hero{
+text-align:center;
+padding:60px 20px;
+}
+
+.hero h2{
+font-size:40px;
+}
+
+.hero p{
+color:#aaa;
+margin-top:10px;
+max-width:600px;
+margin:auto;
+}
+
+/* OFFER BANNER */
+.offer{
+margin:20px auto 0;
+max-width:700px;
+padding:12px;
+background:#110000;
+border:1px solid #220000;
+color:#dc2626;
+font-weight:700;
+font-size:13px;
+}
+
+.counter{
+margin-top:8px;
+font-size:12px;
+color:#aaa;
+}
+
+/* PRODUCTS */
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:15px;
+}
+
+.card{
+background:#111;
+border:1px solid #220000;
+padding:15px;
+border-radius:10px;
+transition:0.2s;
+}
+
+.card:hover{
+border-color:#dc2626;
+transform:translateY(-2px);
+}
+
+.price{
+color:#dc2626;
+font-weight:700;
+margin-top:10px;
+}
+
+.btn{
+width:100%;
+margin-top:10px;
+padding:10px;
+background:#dc2626;
+border:none;
+color:white;
+font-weight:700;
+cursor:pointer;
+border-radius:6px;
+}
+
+/* CART */
+#cart{
+position:fixed;
+right:0;
+top:0;
+width:340px;
+height:100%;
+background:#050505;
+border-left:1px solid #220000;
+padding:15px;
+display:none;
+overflow:auto;
+}
+
+.item{
+padding:10px;
+border:1px solid #220000;
+margin-top:10px;
+background:#111;
+}
+
+.total{
+margin-top:15px;
+color:#dc2626;
+font-weight:700;
+}
+
+/* AUTH */
+#auth{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.9);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.box{
+background:#111;
+padding:20px;
+width:320px;
+border:1px solid #220000;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin-top:10px;
+background:#0b0b0b;
+border:1px solid #220000;
+color:white;
+}
+
+.small{
+font-size:11px;
+color:#aaa;
+margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>NLM STUDIO</h1>
+
+<div class="headerBtns">
+<button onclick="openLogin()">Connexion</button>
+<button onclick="openRegister()">Inscription</button>
+<button onclick="toggleCart()">🛒</button>
+</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+
+<h2>MIX • MASTER • RAP ENGINEERING</h2>
+<p>Son propre, agressif et prêt pour Spotify / YouTube / Apple Music</p>
+
+<div class="offer">
+🎁 OFFRE LIMITÉE : 5 PREMIERS INSCRITS = MIX + MASTER GRATUITS
+<div class="counter">
+Inscrits : <span id="count">0</span> / 5 places gratuites
+</div>
+</div>
+
+</div>
+
+<!-- PRODUCTS -->
+<div class="container">
+
+<div class="grid">
+
+<div class="card">
+🎚️ Mixage
+<div class="price">10€</div>
+<p style="font-size:12px;color:#aaa">
+Équilibre voix + instru + rendu pro streaming
+</p>
+<button class="btn" onclick="add('Mixage',10)">Ajouter</button>
+</div>
+
+<div class="card">
+🎧 Mastering
+<div class="price">7€</div>
+<p style="font-size:12px;color:#aaa">
+Optimisation finale Spotify / YouTube
+</p>
+<button class="btn" onclick="add('Mastering',7)">Ajouter</button>
+</div>
+
+<div class="card">
+🔥 Pack complet
+<div class="price">15€</div>
+<p style="font-size:12px;color:#aaa">
+Mix + Master prêt sortie
+</p>
+<button class="btn" onclick="add('Pack',15)">Ajouter</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- CART -->
+<div id="cart">
+
+<h2 style="color:#dc2626">Panier</h2>
+
+<div id="items"></div>
+
+<h3 class="total">Total : <span id="total">0</span>€</h3>
+
+<button class="btn" onclick="pay()">PAYER</button>
+
+<p class="small">
+PayPal : paypal.me/Nonolailai<br>
+BTC : 3QP3xAPGQiCnHQiDD5A1BK677DmnPMNA9S
+</p>
+
+</div>
+
+<!-- AUTH -->
+<div id="auth">
+
+<div class="box">
+
+<h3 id="title">Connexion</h3>
+
+<input id="user" placeholder="Nom">
+<input id="pass" type="password" placeholder="Mot de passe">
+
+<button class="btn" onclick="auth()">Valider</button>
+
+<p class="small">
+🎁 Offre limitée aux 5 premiers inscrits uniquement
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+let cart=[];
+let total=0;
+
+let users=JSON.parse(localStorage.getItem("users")||"[]");
+let mode="login";
+let currentUser=null;
+let free=false;
+
+/* OFFER COUNTER */
+document.addEventListener("DOMContentLoaded",()=>{
+document.getElementById("count").innerText=users.length;
+});
+
+/* AUTH */
+function openLogin(){
+mode="login";
+document.getElementById("title").innerText="Connexion";
+document.getElementById("auth").style.display="flex";
+}
+
+function openRegister(){
+mode="register";
+document.getElementById("title").innerText="Inscription";
+document.getElementById("auth").style.display="flex";
+}
+
+function auth(){
+
+let u=document.getElementById("user").value;
+if(!u)return;
+
+currentUser=u;
+
+if(mode==="register"){
+if(!users.includes(u)){
+users.push(u);
+localStorage.setItem("users",JSON.stringify(users));
+}
+}
+
+free = users.length < 5;
+
+document.getElementById("count").innerText=users.length;
+
+alert(free ? "🎁 OFFRE ACTIVÉE" : "Bienvenue " + u);
+
+document.getElementById("auth").style.display="none";
+}
+
+/* CART */
+function add(name,price){
+
+if(!currentUser){
+alert("Connecte-toi");
+openLogin();
+return;
+}
+
+if(free){
+alert("🎁 Offre gratuite active");
+return;
+}
+
+cart.push({name,price});
+total+=price;
+
+render();
+}
+
+function render(){
+
+let box=document.getElementById("items");
+box.innerHTML="";
+
+cart.forEach(c=>{
+box.innerHTML+=`<div class="item">${c.name} - ${c.price}€</div>`;
+});
+
+document.getElementById("total").innerText=total;
+}
+
+/* PAY */
+function pay(){
+
+if(!currentUser){
+alert("Connecte-toi");
+return;
+}
+
+if(free){
+alert("Rien à payer 🎁");
+return;
+}
+
+document.getElementById("cart").innerHTML=`
+<h2 style="color:#dc2626">Checkout</h2>
+
+<h1>${total}€</h1>
+
+<p>PayPal : paypal.me/Nonolailai</p>
+<p>BTC : 3QP3xAPGQiCnHQiDD5A1BK677DmnPMNA9S</p>
+
+<p style="color:#aaa">Envoie ton audio après paiement</p>
+`;
+}
+
+function toggleCart(){
+let c=document.getElementById("cart");
+c.style.display=(c.style.display==="block")?"none":"block";
+}
+
+</script>
+
+</body>
+</html>
